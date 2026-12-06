@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Toifl Visuals Portfolio</title>
-<meta name="description" content="Clemens Toifl fotografiert Räume, Menschen und Autos. Interior-, Portrait- und Automotive-Fotografie.">
-<meta property="og:title" content="Toifl Visuals · Clemens Toifl">
-<meta property="og:description" content="Licht für Räume, Menschen und Autos.">
+<meta name="description" content="Portfolio von Clemens Toifl: eine Auswahl an Fotos aus Interior, Portrait und Automotive.">
+<meta property="og:title" content="Portfolio von Clemens Toifl">
+<meta property="og:description" content="Eine Auswahl meiner Arbeiten aus Interior, Portrait und Automotive.">
 <meta property="og:image" content="https://toiflvisuals.github.io/img/interior-1.jpg">
 <meta name="theme-color" content="#1c1c1e">
 <meta name="color-scheme" content="dark">
@@ -76,6 +76,7 @@ button{font:inherit;color:inherit}
   display:flex;align-items:center;gap:4px;padding:5px;border-radius:99px;max-width:calc(100% - 24px)}
 .nav .brand{display:flex;align-items:center;gap:8px;padding:0 14px 0 12px;height:40px;font-family:var(--display);font-weight:700;font-size:15px;white-space:nowrap}
 .nav .brand svg{flex:none}
+.nav .brand small{font-family:var(--font);font-weight:500;font-size:13px;color:var(--text-2);margin-left:4px;letter-spacing:0}
 .nav ul{display:flex;gap:2px;margin:0;padding:0;list-style:none}
 .nav ul a{display:flex;align-items:center;height:40px;padding:0 14px;border-radius:99px;font-size:14px;color:var(--text-2);white-space:nowrap;
   transition:color .2s ease,background-color .2s ease}
@@ -355,7 +356,7 @@ dialog.lb::backdrop{background:#161618}
 <header class="nav glass" id="navbar">
   <a class="brand" href="#start" aria-label="Toifl Visuals, zur Startseite">
     <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="10" cy="10" r="2.5" fill="currentColor"/></svg>
-    <span>Toifl Visuals</span>
+    <span>Toifl Visuals <small>Portfolio</small></span>
   </a>
   <nav aria-label="Hauptnavigation"><ul id="navlist"><li><a href="#interior" data-k="interior">Interior</a></li><li><a href="#portrait" data-k="portrait">Portrait</a></li><li><a href="#cars" data-k="cars">Cars</a></li><li class="opt"><a href="#ueber">Über mich</a></li><li><a href="#kontakt">Kontakt</a></li></ul></nav>
 </header>
@@ -363,9 +364,9 @@ dialog.lb::backdrop{background:#161618}
 <div id="inhalt" class="layer">
 <main id="home" class="view">
   <section class="hero wrap" id="start" aria-labelledby="h1">
-    <p class="kicker glass"><img src="img/portrait-3.jpg" alt="" width="28" height="28" data-k="portrait" data-v="2">Clemens Toifl, Fotograf</p>
+    <p class="kicker glass"><img src="img/portrait-3.jpg" alt="" width="28" height="28" data-k="portrait" data-v="2">Portfolio von Clemens Toifl</p>
     <h1 id="h1">Licht für Räume, Menschen und Autos.</h1>
-    <p class="sub reveal" style="--d:2">Interior, Portrait und Automotive. Wähl einen Bereich und sieh dir alle Bilder an.</p>
+    <p class="sub reveal" style="--d:2">Eine Auswahl meiner Arbeiten aus Interior, Portrait und Automotive. Wähl einen Bereich und sieh dir alle Bilder an.</p>
     <ul class="tiles" id="tiles"><li class="reveal" style="--d:3"><a class="tile" data-cur="Öffnen" href="#interior" aria-label="Interior, 8 Bilder ansehen"><img src="img/interior-2.jpg" alt="" width="1440" height="1800" data-k="interior" data-v="0" fetchpriority="high"><div class="cap glass"><div><h2>Interior</h2><span class="count">8 Bilder</span></div><span class="go" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></span></div></a></li><li class="reveal" style="--d:4"><a class="tile" data-cur="Öffnen" href="#portrait" aria-label="Portrait, 8 Bilder ansehen"><img src="img/portrait-1.jpg" alt="" width="1440" height="1800" data-k="portrait" data-v="1" fetchpriority="high"><div class="cap glass"><div><h2>Portrait</h2><span class="count">8 Bilder</span></div><span class="go" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></span></div></a></li><li class="reveal" style="--d:5"><a class="tile" data-cur="Öffnen" href="#cars" aria-label="Cars, 8 Bilder ansehen"><img src="img/cars-2.jpg" alt="" width="1440" height="1800" data-k="cars" data-v="2" fetchpriority="high"><div class="cap glass"><div><h2>Cars</h2><span class="count">8 Bilder</span></div><span class="go" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></span></div></a></li></ul>
   </section>
 
@@ -401,9 +402,9 @@ dialog.lb::backdrop{background:#161618}
 <section class="sec wrap contact" id="kontakt" aria-labelledby="h-kontakt">
   <div class="contact-card rv">
     <img class="bgimg" src="img/interior-2.jpg" alt="" loading="lazy" data-k="interior" data-v="1">
-    <h2 id="h-kontakt">Erzähl mir von deinem Projekt.</h2>
-    <p>Raum, Person oder Fahrzeug? Schreib mir kurz, was du vorhast, wo und wann. Ich melde mich mit einem Vorschlag.</p>
-    <a class="mailcard glass" href="mailto:toifl.visuals@gmail.com?subject=Projektanfrage"><span>toifl.visuals@gmail.com</span><span class="go" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></span></a>
+    <h2 id="h-kontakt">Mehr sehen?</h2>
+    <p>Das hier ist nur eine Auswahl. Wenn du mehr Bilder sehen möchtest oder eine Frage hast, schreib mir einfach.</p>
+    <a class="mailcard glass" href="mailto:toifl.visuals@gmail.com?subject=Dein%20Portfolio"><span>toifl.visuals@gmail.com</span><span class="go" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></span></a>
     <div class="row"><button class="btn glass" id="copy" type="button">Adresse kopieren</button></div>
   </div>
 </section>
@@ -411,12 +412,12 @@ dialog.lb::backdrop{background:#161618}
 
 <footer>
   <div class="wrap foot">
-    <div><div class="fb">Toifl Visuals</div><p>Clemens Toifl fotografiert Räume, Menschen und Autos.</p></div>
+    <div><div class="fb">Toifl Visuals</div><p>Portfolio von Clemens Toifl. Eine Auswahl an Fotos aus Interior, Portrait und Automotive.</p></div>
     <div><h3>Bereiche</h3><ul><li><a href="#interior">Interior</a></li><li><a href="#portrait">Portrait</a></li><li><a href="#cars">Cars</a></li></ul></div>
     <div><h3>Seite</h3><ul><li><a href="#ueber">Über mich</a></li><li><a href="#ablauf">So arbeite ich</a></li><li><a href="#kontakt">Kontakt</a></li></ul></div>
   </div>
   <div class="mega-wrap" aria-hidden="true"><div class="mega">Toifl Visuals</div></div>
-  <div class="wrap legal"><span>© <span id="yr"></span> Toifl Visuals, Clemens Toifl</span><span>Beispielbilder, KI-generiert</span></div>
+  <div class="wrap legal"><span>© <span id="yr"></span> Clemens Toifl, Portfolio</span><span>Beispielbilder, KI-generiert</span></div>
 </footer>
 <div class="grain" aria-hidden="true"></div>
 <div class="cur glass" id="cur" aria-hidden="true"></div>
