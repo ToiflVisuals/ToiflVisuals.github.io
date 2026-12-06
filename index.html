@@ -93,7 +93,7 @@ button{font:inherit;color:inherit}
 /* ---------- Hero ---------- */
 .hero{padding-top:clamp(108px,13vh,150px);text-align:center}
 .hero .kicker{font-size:clamp(17px,1.6vw,21px);font-weight:600;color:var(--text-2);margin-bottom:14px}
-.hero h1{font-size:clamp(40px,6.6vw,96px);line-height:1;letter-spacing:-.03em;max-width:15ch;margin-inline:auto}
+.hero h1{font-size:clamp(40px,7vw,108px);line-height:1.02;letter-spacing:-.035em;max-width:16ch;margin-inline:auto}
 .hero .sub{margin:22px auto 0;max-width:40ch;font-size:clamp(17px,1.5vw,21px);line-height:1.45;color:var(--text-2)}
 
 .tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.4vw,20px);margin:clamp(36px,4.5vw,60px) auto 0;padding:0;list-style:none}
@@ -268,6 +268,54 @@ dialog.lb::backdrop{background:#161618}
 .t-meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
 .t-meta span{padding:8px 14px;border-radius:99px;font-size:14px}
 
+
+/* ---------- v13: Bildkapseln in der Überschrift ---------- */
+.cap-i{display:inline-block;vertical-align:-.06em;height:.78em;width:1.55em;border-radius:99px;overflow:hidden;
+  box-shadow:0 0 0 1px rgba(255,255,255,.18),0 10px 30px rgba(0,0,0,.35);transition:width .6s var(--out)}
+.cap-i a,.cap-i img{display:block;width:100%;height:100%}
+.cap-i img{object-fit:cover;transition:transform .8s var(--out)}
+.cap-i:nth-of-type(2) img{object-position:50% 25%}
+@media(hover:hover) and (pointer:fine){.cap-i:hover{width:2.6em}.cap-i:hover img{transform:scale(1.08)}}
+
+/* ---------- v13: Kacheln als Akkordeon (Desktop) ---------- */
+@media(min-width:761px){
+  .tiles{display:flex}
+  .tiles li{flex:1 1 0;min-width:0;transition:flex-grow .7s var(--out)}
+  .tile h2{transition:font-size .5s var(--out)}
+}
+@media(min-width:761px) and (hover:hover) and (pointer:fine){
+  .tiles:has(li:hover) li{flex-grow:.8}
+  .tiles:has(li:hover) li:hover{flex-grow:1.9}
+  .tiles li:focus-within{flex-grow:1.9}
+  .tiles:has(li:hover) li:not(:hover) .tile img{filter:brightness(.62) grayscale(.35)}
+  .tile img{transition:transform .9s var(--out),filter .5s ease}
+}
+
+/* ---------- v13: Zeiger-Etikett ---------- */
+.cur{position:fixed;left:0;top:0;z-index:45;pointer-events:none;display:grid;place-items:center;width:92px;height:92px;margin:-46px 0 0 -46px;
+  border-radius:50%;font-size:14px;font-weight:600;color:#fff;opacity:0;transform:translate3d(var(--cx,-200px),var(--cy,-200px),0) scale(.4);
+  transition:transform .35s var(--out),opacity .2s ease}
+.cur.on{opacity:1;transform:translate3d(var(--cx),var(--cy),0) scale(1)}
+@media not ((hover:hover) and (pointer:fine)){.cur{display:none}}
+
+/* ---------- v13: Riesiger Schriftzug, mit Foto gefüllt ---------- */
+.mega-wrap{overflow:hidden;width:min(100% - var(--gut)*2,var(--max));margin:8px auto 0}
+.mega{font-family:var(--display);font-weight:800;font-size:min(calc((100vw - var(--gut)*2) / 9),142px);line-height:.9;letter-spacing:-.05em;white-space:nowrap;text-align:center;
+  padding-bottom:.04em;color:transparent;-webkit-background-clip:text;background-clip:text;
+  background-image:linear-gradient(180deg,rgba(255,255,255,.95) 0%,rgba(255,255,255,.55) 45%,rgba(255,255,255,.04) 100%),
+    linear-gradient(100deg,transparent 35%,rgba(255,255,255,.9) 50%,transparent 65%);
+  background-size:100% 100%,250% 100%;background-repeat:no-repeat;background-position:0 0,120% 0;
+  animation:shine 9s ease-in-out infinite}
+@keyframes shine{0%,55%{background-position:0 0,120% 0}100%{background-position:0 0,-120% 0}}
+
+/* ---------- v13: Einblenden beim Scrollen (nur wenn der Browser es kann, nie unsichtbar) ---------- */
+@supports (animation-timeline:view()){
+  @media(prefers-reduced-motion:no-preference){
+    .rv{animation:rv linear both;animation-timeline:view();animation-range:entry 0% entry 70%}
+    @keyframes rv{from{transform:translateY(48px) scale(.95)}to{transform:none}}
+  }
+}
+
 /* ---------- Responsive ---------- */
 @media(max-width:1000px){
   .steps{grid-template-columns:minmax(0,1fr)}
@@ -303,6 +351,8 @@ dialog.lb::backdrop{background:#161618}
   .track{animation:none}
   .strip{overflow-x:auto;-webkit-mask-image:none;mask-image:none}
   .aura i{animation:none}
+  .mega{animation:none}
+  .cap-i,.cap-i img,.tiles li{transition:none}
 }
 </style>
 </head>
@@ -322,9 +372,9 @@ dialog.lb::backdrop{background:#161618}
 <main id="home" class="view">
   <section class="hero wrap" id="start" aria-labelledby="h1">
     <p class="kicker glass"><img src="img/portrait-3.jpg" alt="" width="28" height="28" data-k="portrait" data-v="2">Clemens Toifl, Fotograf</p>
-    <h1 id="h1" class="reveal" style="--d:1">Licht für Räume, Menschen und Autos.</h1>
+    <h1 id="h1">Licht für <span class="cap-i" data-cur="Interior"><a href="#interior" tabindex="-1" aria-hidden="true"><img src="img/interior-1.jpg" alt="" data-k="interior" data-v="0" data-wide="1"></a></span> Räume, <span class="cap-i" data-cur="Portrait"><a href="#portrait" tabindex="-1" aria-hidden="true"><img src="img/portrait-2.jpg" alt="" data-k="portrait" data-v="1"></a></span> Menschen und <span class="cap-i" data-cur="Cars"><a href="#cars" tabindex="-1" aria-hidden="true"><img src="img/cars-1.jpg" alt="" data-k="cars" data-v="2" data-wide="1"></a></span> Autos.</h1>
     <p class="sub reveal" style="--d:2">Interior, Portrait und Automotive. Wähl einen Bereich und sieh dir alle Bilder an.</p>
-    <ul class="tiles" id="tiles"><li class="reveal" style="--d:3"><a class="tile" href="#interior" aria-label="Interior, 8 Bilder ansehen"><img src="img/interior-2.jpg" alt="" width="1440" height="1800" data-k="interior" data-v="0" fetchpriority="high"><div class="cap glass"><div><h2>Interior</h2><span class="count">8 Bilder</span></div><span class="go" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></span></div></a></li><li class="reveal" style="--d:4"><a class="tile" href="#portrait" aria-label="Portrait, 8 Bilder ansehen"><img src="img/portrait-1.jpg" alt="" width="1440" height="1800" data-k="portrait" data-v="1" fetchpriority="high"><div class="cap glass"><div><h2>Portrait</h2><span class="count">8 Bilder</span></div><span class="go" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></span></div></a></li><li class="reveal" style="--d:5"><a class="tile" href="#cars" aria-label="Cars, 8 Bilder ansehen"><img src="img/cars-2.jpg" alt="" width="1440" height="1800" data-k="cars" data-v="2" fetchpriority="high"><div class="cap glass"><div><h2>Cars</h2><span class="count">8 Bilder</span></div><span class="go" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></span></div></a></li></ul>
+    <ul class="tiles" id="tiles"><li class="reveal" style="--d:3"><a class="tile" data-cur="Öffnen" href="#interior" aria-label="Interior, 8 Bilder ansehen"><img src="img/interior-2.jpg" alt="" width="1440" height="1800" data-k="interior" data-v="0" fetchpriority="high"><div class="cap glass"><div><h2>Interior</h2><span class="count">8 Bilder</span></div><span class="go" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></span></div></a></li><li class="reveal" style="--d:4"><a class="tile" data-cur="Öffnen" href="#portrait" aria-label="Portrait, 8 Bilder ansehen"><img src="img/portrait-1.jpg" alt="" width="1440" height="1800" data-k="portrait" data-v="1" fetchpriority="high"><div class="cap glass"><div><h2>Portrait</h2><span class="count">8 Bilder</span></div><span class="go" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></span></div></a></li><li class="reveal" style="--d:5"><a class="tile" data-cur="Öffnen" href="#cars" aria-label="Cars, 8 Bilder ansehen"><img src="img/cars-2.jpg" alt="" width="1440" height="1800" data-k="cars" data-v="2" fetchpriority="high"><div class="cap glass"><div><h2>Cars</h2><span class="count">8 Bilder</span></div><span class="go" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></span></div></a></li></ul>
   </section>
 
 
@@ -332,7 +382,7 @@ dialog.lb::backdrop{background:#161618}
   <section class="wrap strip-wrap" aria-labelledby="h-arbeiten">
     <div class="strip-head"><h2 id="h-arbeiten">Ausgewählte Arbeiten</h2><p>Tippe auf ein Bild, um den Bereich zu öffnen.</p></div>
   </section>
-  <div class="strip"><div class="track"><a href="#interior" data-l="Altbau im Abendlicht"><img src="img/interior-1.jpg" alt="Altbau im Abendlicht" loading="lazy" decoding="async" data-k="interior" data-v="0"></a><a href="#portrait" data-l="Gründerin im Studio"><img src="img/portrait-1.jpg" alt="Gründerin im Studio" loading="lazy" decoding="async" data-k="portrait" data-v="1"></a><a href="#cars" data-l="Coupé bei Nacht"><img src="img/cars-1.jpg" alt="Coupé bei Nacht" loading="lazy" decoding="async" data-k="cars" data-v="2"></a><a href="#interior" data-l="Suite zur Blauen Stunde"><img src="img/interior-2.jpg" alt="Suite zur Blauen Stunde" loading="lazy" decoding="async" data-k="interior" data-v="3"></a><a href="#portrait" data-l="Koch nach dem Service"><img src="img/portrait-2.jpg" alt="Koch nach dem Service" loading="lazy" decoding="async" data-k="portrait" data-v="4"></a><a href="#cars" data-l="Rolling in den Alpen"><img src="img/cars-3.jpg" alt="Rolling in den Alpen" loading="lazy" decoding="async" data-k="cars" data-v="5"></a><a href="#interior" data-l="Loft in Beton"><img src="img/interior-3.jpg" alt="Loft in Beton" loading="lazy" decoding="async" data-k="interior" data-v="6"></a><a href="#portrait" data-l="Schwarzweiß im Fensterlicht"><img src="img/portrait-3.jpg" alt="Schwarzweiß im Fensterlicht" loading="lazy" decoding="async" data-k="portrait" data-v="7"></a><a href="#cars" data-l="Rot in der Garage"><img src="img/cars-2.jpg" alt="Rot in der Garage" loading="lazy" decoding="async" data-k="cars" data-v="8"></a><a href="#interior" data-l="Altbau im Abendlicht" tabindex="-1" aria-hidden="true"><img src="img/interior-1.jpg" alt="" loading="lazy" decoding="async" data-k="interior" data-v="0"></a><a href="#portrait" data-l="Gründerin im Studio" tabindex="-1" aria-hidden="true"><img src="img/portrait-1.jpg" alt="" loading="lazy" decoding="async" data-k="portrait" data-v="1"></a><a href="#cars" data-l="Coupé bei Nacht" tabindex="-1" aria-hidden="true"><img src="img/cars-1.jpg" alt="" loading="lazy" decoding="async" data-k="cars" data-v="2"></a><a href="#interior" data-l="Suite zur Blauen Stunde" tabindex="-1" aria-hidden="true"><img src="img/interior-2.jpg" alt="" loading="lazy" decoding="async" data-k="interior" data-v="3"></a><a href="#portrait" data-l="Koch nach dem Service" tabindex="-1" aria-hidden="true"><img src="img/portrait-2.jpg" alt="" loading="lazy" decoding="async" data-k="portrait" data-v="4"></a><a href="#cars" data-l="Rolling in den Alpen" tabindex="-1" aria-hidden="true"><img src="img/cars-3.jpg" alt="" loading="lazy" decoding="async" data-k="cars" data-v="5"></a><a href="#interior" data-l="Loft in Beton" tabindex="-1" aria-hidden="true"><img src="img/interior-3.jpg" alt="" loading="lazy" decoding="async" data-k="interior" data-v="6"></a><a href="#portrait" data-l="Schwarzweiß im Fensterlicht" tabindex="-1" aria-hidden="true"><img src="img/portrait-3.jpg" alt="" loading="lazy" decoding="async" data-k="portrait" data-v="7"></a><a href="#cars" data-l="Rot in der Garage" tabindex="-1" aria-hidden="true"><img src="img/cars-2.jpg" alt="" loading="lazy" decoding="async" data-k="cars" data-v="8"></a></div></div>
+  <div class="strip"><div class="track"><a data-cur="Öffnen" href="#interior" data-l="Altbau im Abendlicht"><img src="img/interior-1.jpg" alt="Altbau im Abendlicht" loading="lazy" decoding="async" data-k="interior" data-v="0"></a><a data-cur="Öffnen" href="#portrait" data-l="Gründerin im Studio"><img src="img/portrait-1.jpg" alt="Gründerin im Studio" loading="lazy" decoding="async" data-k="portrait" data-v="1"></a><a data-cur="Öffnen" href="#cars" data-l="Coupé bei Nacht"><img src="img/cars-1.jpg" alt="Coupé bei Nacht" loading="lazy" decoding="async" data-k="cars" data-v="2"></a><a data-cur="Öffnen" href="#interior" data-l="Suite zur Blauen Stunde"><img src="img/interior-2.jpg" alt="Suite zur Blauen Stunde" loading="lazy" decoding="async" data-k="interior" data-v="3"></a><a data-cur="Öffnen" href="#portrait" data-l="Koch nach dem Service"><img src="img/portrait-2.jpg" alt="Koch nach dem Service" loading="lazy" decoding="async" data-k="portrait" data-v="4"></a><a data-cur="Öffnen" href="#cars" data-l="Rolling in den Alpen"><img src="img/cars-3.jpg" alt="Rolling in den Alpen" loading="lazy" decoding="async" data-k="cars" data-v="5"></a><a data-cur="Öffnen" href="#interior" data-l="Loft in Beton"><img src="img/interior-3.jpg" alt="Loft in Beton" loading="lazy" decoding="async" data-k="interior" data-v="6"></a><a data-cur="Öffnen" href="#portrait" data-l="Schwarzweiß im Fensterlicht"><img src="img/portrait-3.jpg" alt="Schwarzweiß im Fensterlicht" loading="lazy" decoding="async" data-k="portrait" data-v="7"></a><a data-cur="Öffnen" href="#cars" data-l="Rot in der Garage"><img src="img/cars-2.jpg" alt="Rot in der Garage" loading="lazy" decoding="async" data-k="cars" data-v="8"></a><a data-cur="Öffnen" href="#interior" data-l="Altbau im Abendlicht" tabindex="-1" aria-hidden="true"><img src="img/interior-1.jpg" alt="" loading="lazy" decoding="async" data-k="interior" data-v="0"></a><a data-cur="Öffnen" href="#portrait" data-l="Gründerin im Studio" tabindex="-1" aria-hidden="true"><img src="img/portrait-1.jpg" alt="" loading="lazy" decoding="async" data-k="portrait" data-v="1"></a><a data-cur="Öffnen" href="#cars" data-l="Coupé bei Nacht" tabindex="-1" aria-hidden="true"><img src="img/cars-1.jpg" alt="" loading="lazy" decoding="async" data-k="cars" data-v="2"></a><a data-cur="Öffnen" href="#interior" data-l="Suite zur Blauen Stunde" tabindex="-1" aria-hidden="true"><img src="img/interior-2.jpg" alt="" loading="lazy" decoding="async" data-k="interior" data-v="3"></a><a data-cur="Öffnen" href="#portrait" data-l="Koch nach dem Service" tabindex="-1" aria-hidden="true"><img src="img/portrait-2.jpg" alt="" loading="lazy" decoding="async" data-k="portrait" data-v="4"></a><a data-cur="Öffnen" href="#cars" data-l="Rolling in den Alpen" tabindex="-1" aria-hidden="true"><img src="img/cars-3.jpg" alt="" loading="lazy" decoding="async" data-k="cars" data-v="5"></a><a data-cur="Öffnen" href="#interior" data-l="Loft in Beton" tabindex="-1" aria-hidden="true"><img src="img/interior-3.jpg" alt="" loading="lazy" decoding="async" data-k="interior" data-v="6"></a><a data-cur="Öffnen" href="#portrait" data-l="Schwarzweiß im Fensterlicht" tabindex="-1" aria-hidden="true"><img src="img/portrait-3.jpg" alt="" loading="lazy" decoding="async" data-k="portrait" data-v="7"></a><a data-cur="Öffnen" href="#cars" data-l="Rot in der Garage" tabindex="-1" aria-hidden="true"><img src="img/cars-2.jpg" alt="" loading="lazy" decoding="async" data-k="cars" data-v="8"></a></div></div>
 
   <section class="sec wrap about" id="ueber" aria-labelledby="h-ueber">
     <h2 id="h-ueber">Über mich</h2>
@@ -341,7 +391,7 @@ dialog.lb::backdrop{background:#161618}
   </section>
 
   <section class="wrap" id="ablauf" aria-labelledby="h-ablauf">
-    <div class="how">
+    <div class="how rv">
       <img class="bgimg" data-k="cars" data-v="0" src="img/cars-2.jpg" alt="" loading="lazy" decoding="async">
       <h2 id="h-ablauf">So arbeite ich</h2>
       <p class="big">Vom ersten Gespräch bis zum fertigen Bild.</p>
@@ -357,7 +407,7 @@ dialog.lb::backdrop{background:#161618}
 <main id="topic" class="view" hidden></main>
 
 <section class="sec wrap contact" id="kontakt" aria-labelledby="h-kontakt">
-  <div class="contact-card">
+  <div class="contact-card rv">
     <img class="bgimg" src="img/interior-2.jpg" alt="" loading="lazy" data-k="interior" data-v="1">
     <h2 id="h-kontakt">Erzähl mir von deinem Projekt.</h2>
     <p>Raum, Person oder Fahrzeug? Schreib mir kurz, was du vorhast, wo und wann. Ich melde mich mit einem Vorschlag.</p>
@@ -373,9 +423,11 @@ dialog.lb::backdrop{background:#161618}
     <div><h3>Bereiche</h3><ul><li><a href="#interior">Interior</a></li><li><a href="#portrait">Portrait</a></li><li><a href="#cars">Cars</a></li></ul></div>
     <div><h3>Seite</h3><ul><li><a href="#ueber">Über mich</a></li><li><a href="#ablauf">So arbeite ich</a></li><li><a href="#kontakt">Kontakt</a></li></ul></div>
   </div>
+  <div class="mega-wrap" aria-hidden="true"><div class="mega">Toifl Visuals</div></div>
   <div class="wrap legal"><span>© <span id="yr"></span> Toifl Visuals, Clemens Toifl</span><span>Beispielbilder, KI-generiert</span></div>
 </footer>
 <div class="grain" aria-hidden="true"></div>
+<div class="cur glass" id="cur" aria-hidden="true"></div>
 
 <dialog class="lb" id="lb" aria-label="Bildansicht">
   <img class="lb-amb" id="lbAmb" alt="">
@@ -499,11 +551,11 @@ function renderTopic(k){
     <div class="inner wrap"><a class="back glass" href="#start">${back}Alle Bereiche</a><h1 id="t-title" tabindex="-1">${a.n}</h1><p class="lead">${a.lead}</p><div class="t-meta"><span class="glass">${a.items.length} Bilder</span><span class="glass">${a.im.length} Fotos, ${a.items.length-a.im.length} Platzhalter</span></div></div></section>
   <div class="wrap">
     <div class="t-info"><p><b>${a.n}.</b> ${esc(a.tx)}</p><ul class="tags">${a.tags.map(t=>`<li>${esc(t)}</li>`).join('')}</ul></div>
-    <div class="gal">${a.items.map((m,j)=>`<button class="ph${m.wide?' w':''}" type="button" data-j="${j}" aria-label="${esc(m.t)} groß ansehen">
+    <div class="gal">${a.items.map((m,j)=>`<button class="ph rv${m.wide?' w':''}" data-cur="Ansehen" type="button" data-j="${j}" aria-label="${esc(m.t)} groß ansehen">
       <img src="${m.s}" alt="${m.ph?'Gezeichneter Platzhalter: ':''}${esc(m.t)}" width="${m.w}" height="${m.h}" style="--ar:${m.wide?'16/9':'4/5'}" loading="${j<2?'eager':'lazy'}" decoding="async" data-k="${a.k}" data-v="${j}" data-wide="${m.wide?1:0}">
       <span class="cap glass"><b>${esc(m.t)}</b><span>${esc(m.p)}</span></span></button>`).join('')}</div>
     <p class="phnote">Die gezeichneten Bilder sind Platzhalter und werden später durch echte Fotos ersetzt.</p>
-    <nav class="more" aria-label="Weitere Bereiche">${[prev,next].map((b,x)=>`<a href="#${b.k}"><img src="${src(b.im[b.tile][0])}" alt="" loading="lazy" data-k="${b.k}" data-v="${x+3}" data-wide="1"><span class="lbl"><small>${x?'Nächster':'Vorheriger'} Bereich</small><b>${b.n}</b></span></a>`).join('')}</nav>
+    <nav class="more" aria-label="Weitere Bereiche">${[prev,next].map((b,x)=>`<a class="rv" data-cur="Öffnen" href="#${b.k}"><img src="${src(b.im[b.tile][0])}" alt="" loading="lazy" data-k="${b.k}" data-v="${x+3}" data-wide="1"><span class="lbl"><small>${x?'Nächster':'Vorheriger'} Bereich</small><b>${b.n}</b></span></a>`).join('')}</nav>
   </div>`;
   topic.querySelectorAll('.ph img').forEach(im=>{const ok=()=>im.classList.add('ok');im.complete&&im.naturalWidth?ok():(im.onload=ok,im.onerror=ok)});
 }
@@ -571,6 +623,17 @@ lb.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){e.preventDefault();pai
 lb.addEventListener('click',e=>{if(e.target===lb||e.target===lbAmb)closeLb()});
 let sx=0,sy=0;lb.addEventListener('touchstart',e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
 lb.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy))paint(li+(dx<0?1:-1))},{passive:true});
+
+
+/* Zeiger-Etikett über Bildern */
+const cur=$('cur');
+if(matchMedia('(hover:hover) and (pointer:fine)').matches){
+  addEventListener('pointermove',e=>{cur.style.setProperty('--cx',e.clientX+'px');cur.style.setProperty('--cy',e.clientY+'px');
+    const t=e.target.closest&&e.target.closest('[data-cur]');
+    if(t&&!lb.open){if(cur.textContent!==t.dataset.cur)cur.textContent=t.dataset.cur;cur.classList.add('on')}else cur.classList.remove('on')},{passive:true});
+  document.addEventListener('pointerleave',()=>cur.classList.remove('on'));
+  addEventListener('scroll',()=>cur.classList.remove('on'),{passive:true});
+}
 
 /* copy address */
 $('copy').addEventListener('click',async e=>{const b=e.currentTarget;
