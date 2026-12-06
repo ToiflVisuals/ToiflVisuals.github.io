@@ -93,7 +93,7 @@ button{font:inherit;color:inherit}
 /* ---------- Hero ---------- */
 .hero{padding-top:clamp(108px,13vh,150px);text-align:center}
 .hero .kicker{font-size:clamp(17px,1.6vw,21px);font-weight:600;color:var(--text-2);margin-bottom:14px}
-.hero h1{font-size:clamp(40px,7vw,108px);line-height:1.02;letter-spacing:-.035em;max-width:16ch;margin-inline:auto}
+.hero h1{font-size:clamp(40px,6.6vw,96px);line-height:1;letter-spacing:-.03em;max-width:15ch;margin-inline:auto}
 .hero .sub{margin:22px auto 0;max-width:40ch;font-size:clamp(17px,1.5vw,21px);line-height:1.45;color:var(--text-2)}
 
 .tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.4vw,20px);margin:clamp(36px,4.5vw,60px) auto 0;padding:0;list-style:none}
@@ -269,14 +269,6 @@ dialog.lb::backdrop{background:#161618}
 .t-meta span{padding:8px 14px;border-radius:99px;font-size:14px}
 
 
-/* ---------- v13: Bildkapseln in der Überschrift ---------- */
-.cap-i{display:inline-block;vertical-align:-.06em;height:.78em;width:1.55em;border-radius:99px;overflow:hidden;
-  box-shadow:0 0 0 1px rgba(255,255,255,.18),0 10px 30px rgba(0,0,0,.35);transition:width .6s var(--out)}
-.cap-i a,.cap-i img{display:block;width:100%;height:100%}
-.cap-i img{object-fit:cover;transition:transform .8s var(--out)}
-.cap-i:nth-of-type(2) img{object-position:50% 25%}
-@media(hover:hover) and (pointer:fine){.cap-i:hover{width:2.6em}.cap-i:hover img{transform:scale(1.08)}}
-
 /* ---------- v13: Kacheln als Akkordeon (Desktop) ---------- */
 @media(min-width:761px){
   .tiles{display:flex}
@@ -352,7 +344,7 @@ dialog.lb::backdrop{background:#161618}
   .strip{overflow-x:auto;-webkit-mask-image:none;mask-image:none}
   .aura i{animation:none}
   .mega{animation:none}
-  .cap-i,.cap-i img,.tiles li{transition:none}
+  .tiles li{transition:none}
 }
 </style>
 </head>
@@ -372,7 +364,7 @@ dialog.lb::backdrop{background:#161618}
 <main id="home" class="view">
   <section class="hero wrap" id="start" aria-labelledby="h1">
     <p class="kicker glass"><img src="img/portrait-3.jpg" alt="" width="28" height="28" data-k="portrait" data-v="2">Clemens Toifl, Fotograf</p>
-    <h1 id="h1">Licht für <span class="cap-i" data-cur="Interior"><a href="#interior" tabindex="-1" aria-hidden="true"><img src="img/interior-1.jpg" alt="" data-k="interior" data-v="0" data-wide="1"></a></span> Räume, <span class="cap-i" data-cur="Portrait"><a href="#portrait" tabindex="-1" aria-hidden="true"><img src="img/portrait-2.jpg" alt="" data-k="portrait" data-v="1"></a></span> Menschen und <span class="cap-i" data-cur="Cars"><a href="#cars" tabindex="-1" aria-hidden="true"><img src="img/cars-1.jpg" alt="" data-k="cars" data-v="2" data-wide="1"></a></span> Autos.</h1>
+    <h1 id="h1">Licht für Räume, Menschen und Autos.</h1>
     <p class="sub reveal" style="--d:2">Interior, Portrait und Automotive. Wähl einen Bereich und sieh dir alle Bilder an.</p>
     <ul class="tiles" id="tiles"><li class="reveal" style="--d:3"><a class="tile" data-cur="Öffnen" href="#interior" aria-label="Interior, 8 Bilder ansehen"><img src="img/interior-2.jpg" alt="" width="1440" height="1800" data-k="interior" data-v="0" fetchpriority="high"><div class="cap glass"><div><h2>Interior</h2><span class="count">8 Bilder</span></div><span class="go" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></span></div></a></li><li class="reveal" style="--d:4"><a class="tile" data-cur="Öffnen" href="#portrait" aria-label="Portrait, 8 Bilder ansehen"><img src="img/portrait-1.jpg" alt="" width="1440" height="1800" data-k="portrait" data-v="1" fetchpriority="high"><div class="cap glass"><div><h2>Portrait</h2><span class="count">8 Bilder</span></div><span class="go" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></span></div></a></li><li class="reveal" style="--d:5"><a class="tile" data-cur="Öffnen" href="#cars" aria-label="Cars, 8 Bilder ansehen"><img src="img/cars-2.jpg" alt="" width="1440" height="1800" data-k="cars" data-v="2" fetchpriority="high"><div class="cap glass"><div><h2>Cars</h2><span class="count">8 Bilder</span></div><span class="go" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></span></div></a></li></ul>
   </section>
